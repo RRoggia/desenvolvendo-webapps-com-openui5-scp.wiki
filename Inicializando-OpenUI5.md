@@ -41,3 +41,4 @@ A classe `sap.m.Text` também estende(herda) a classe `sap.ui.core.Control` o qu
 ````
 
 Agora podemos subir em um servidor local e ver o resultado final.
+!["Olá Mundo" escrito no canto superior esquerdo do browser](./images/cap1_resultado.png)
