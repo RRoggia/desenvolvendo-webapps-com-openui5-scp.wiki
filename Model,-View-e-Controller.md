@@ -70,3 +70,5 @@ Agora que modularizamos nosso código em um arquivo especifico de visão. També
 
 ````
 Note que `com.rroggia.openui5.demo` é o **dominio** da nossa aplicação, que aponta para a raiz do projeto.
+
+#TODO MODEL E CONTROLLER
