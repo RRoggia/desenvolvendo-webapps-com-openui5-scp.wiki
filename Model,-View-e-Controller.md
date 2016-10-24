@@ -1,0 +1,72 @@
+**Nossos objetivo é separar logicamente nossos arquivos de dados, lógica de negócio e componentes de tela.**
+
+### Visualização das palestras
+Agora que já inicializamos nossa aplicação web, podemos começar a montar a agenda de um evento. 
+
+Nossa agenda vai conter os campos Inicio e Fim que mostrarão as horas e as informações das palestras da track A e track B. Ambas vão conter o nome da palestra e o nome do palestrante.
+
+Nesse caso já podemos começar a criar os textos no nosso `index.html`.
+
+````javascript
+    new sap.m.Text({
+        text: "Inicio"
+    }).placeAt("content");
+
+    new sap.m.Text({
+        text: "19h15"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+        text: "Fim"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+         text: "19h45"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+        text: "Track técnica (B)"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+        text: "Assunto"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+        text: "Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+        text: "Palestrante"
+    }).placeAt("content");
+ 
+    new sap.m.Text({
+        text: "Renan Roggia"
+    }).placeAt("content");
+````
+Agora a `index.html` ficou cheia de código, e imagina se quiséssemos adicionar mais elementos, nosso arquivo iria ficar uma confusão. Seria ótimo se pudêssemos separar esses elementos que vamos mostrar na tela em um outro arquivo. No OpenUI5, assim como em outros frameworks de desenvolvimento web temos o conceito de **view**. As views vão guardar o código do que iremos mostrar na tela, assim sempre que quisermos alterar algo que diga respeito aos elementos da tela vamos as views. Normalmente uma view representa uma página da aplicação web.
+
+Então, dentro da pasta raiz do nosso projeto, vamos criar uma nova pasta chamada **view** e nela vamos criar um novo arquivo chamado `Palestras.view.xml`. São convenções que no OpenUI5 as views comecem com letra maiúscula e que contenham `.view` em seus nomes. Podemos criar views nas extensões `.xml`, `.hmtl`,`.json` ou mesmo em `javascript`.
+````xml
+    <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+        <Text text="Inicio"/>
+        <Text text="19h15"/>
+        <Text text="Fim"/>
+        <Text text="19h45"/>
+        <Text text="Track técnica (B)"/>
+        <Text text="Assunto"/>
+        <Text text="Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform"/>
+        <Text text="Palestrante"/>
+        <Text text="Renan Roggia"/>
+    </mvc:View>
+````
+Declaramos o pacote `sap.m` como o padrão do nosso arquivo xml, ou seja podemos usar qualquer `Classe` desse pacote sem nenhum prefixo na tag, por isso a tag `<Text/>` não precisa de prefixo. Já para os elementos do pacote `sap.ui.core.mvc` devemos usar o prefixo `mvc`, como por exemplo `<mvc:View></mvc:view>`.
+
+Agora que modularizamos nosso código em um arquivo especifico de visão. Também precisamos fazer com que o `index.html` considere ele ao invés dos textos. Para isso vamos usar o método `xmlview()` da classe `sap.ui` para instanciar nossa view, passando no atributo `viewName` o caminho para a view `Palestrante.view.xml`.
+````hmtl
+    sap.ui.xmlview({
+        viewName:"com.rroggia.openui5.demo.view.Palestras"
+    }).placeAt("content");
+
+````
+Note que `com.rroggia.openui5.demo` é o **dominio** da nossa aplicação, que aponta para a raiz do projeto.
