@@ -64,10 +64,13 @@ Declaramos o pacote `sap.m` como o padrão do nosso arquivo xml, ou seja podemos
 
 Agora que modularizamos nosso código em um arquivo especifico de visão. Também precisamos fazer com que o `index.html` considere ele ao invés dos textos. Para isso vamos usar o método `xmlview()` da classe `sap.ui` para instanciar nossa view, passando no atributo `viewName` o caminho para a view `Palestrante.view.xml`.
 ````hmtl
-    sap.ui.xmlview({
-        viewName:"com.rroggia.openui5.demo.view.Palestras"
-    }).placeAt("content");
-
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            sap.ui.xmlview({
+                viewName:"com.rroggia.openui5.demo.view.Palestras"
+            }).placeAt("content");
+        });
+    </script>
 ````
 Note que `com.rroggia.openui5.demo` é o **dominio** da nossa aplicação, que aponta para a raiz do projeto.
 
