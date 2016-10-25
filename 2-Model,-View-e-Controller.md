@@ -71,4 +71,29 @@ Agora que modularizamos nosso código em um arquivo especifico de visão. També
 ````
 Note que `com.rroggia.openui5.demo` é o **dominio** da nossa aplicação, que aponta para a raiz do projeto.
 
+### Modelo de Palestra
+Agora que modularizamos o código, fica mais fácil de notar que ainda temos um problema. A informação da palestra está codificada (hardcoded) no nosso código da view, isso significa que se a organização do evento alterar as informações da palestra teremos que alterar nossa view, e isso não é bom. Gostariamos que, agora que já sabemos qual é a estrutura da palestra, os dados fossem dinâmicos e então não precisariamos mais nos preocuparmos com isso.
+
+Normalmente, aplicações web recebem os dados de serviços web. Esses serviços podem usar diferentes tecnologias e protocolos. Com OpenUI5 podemos trabalhar com diferentes tipos de models sendo os mais populares `JSON`, `oData v2`, `oData v4` e `XML`.
+
+Nossa aplicação vai receber um arquivo `JSON` como resposta do serviço do evento. Como não temos um serviço de verdade, vamos criar uma pasta nova chamada **model** que será onde guardamos nossos dados, e dentro dela vamos criar um arquivo chamado `palestras.json` conforme descrito abaixo.
+````JSON
+{
+    "inicio":"19h15",
+    "fim":"19h45",
+    "palestras":[
+        "trackA":{
+            "track":"Técnica (A)",
+            "assunto":"A transformação digital para pequenas e médias empresas SAP Business One",
+            "palestrante":"Rodrigo Feula"
+        },
+        "trackB":{
+            "track":"Técnica (B)",
+            "assunto":"Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform",
+            "palestrante":"Renan Roggia"
+        }
+    ]
+}
+````
+
 #TODO MODEL E CONTROLLER
