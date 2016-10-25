@@ -81,18 +81,14 @@ Nossa aplicação vai receber um arquivo `JSON` como resposta do serviço do eve
 {
     "inicio":"19h15",
     "fim":"19h45",
-    "palestras":[
-        "trackA":{
-            "track":"Técnica (A)",
-            "assunto":"A transformação digital para pequenas e médias empresas SAP Business One",
-            "palestrante":"Rodrigo Feula"
-        },
-        "trackB":{
-            "track":"Técnica (B)",
-            "assunto":"Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform",
-            "palestrante":"Renan Roggia"
-        }
-    ]
+    "trackA":{
+       "assunto":"A transformação digital para pequenas e médias empresas SAP Business One",
+       "palestrante":"Rodrigo Feula"
+    },
+    "trackB":{
+        "assunto":"Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform",
+        "palestrante":"Renan Roggia"
+    }
 }
 ````
 
