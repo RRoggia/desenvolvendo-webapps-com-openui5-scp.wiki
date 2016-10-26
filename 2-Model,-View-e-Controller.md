@@ -97,4 +97,37 @@ Nossa aplicação vai receber um arquivo `JSON` como resposta do serviço do eve
 Agora precisamos criar um comportamento na nossa view para carregar esse arquivo e mostrar os textos na tela dinamicamente, para isso vamos criar um **controller**.
 
 ### Comportamentos da view de Palestras
-Para adicionar comportamento para nossa view precisamos criar um arquivo `Palestras.controller.js` e atribui-lo a ela. Assim como para a view, é uma convenção do OpenUI5 começar o nome do arquivo com letra maiúscula e que contenha o `.controller` em seu nome. O **controller** vai ser o responsável por fazer o tratamento dos eventos dos elementos da tela como por exemplo o reagir a um clique de botão.
+Para adicionar comportamento para nossa view precisamos criar um arquivo `Palestras.controller.js` e atribui-lo a ela. Assim como para a view, é uma convenção do OpenUI5 começar o nome do arquivo com letra maiúscula e ele deve conter o `.controller` em seu nome. O **controller** vai ser o responsável por fazer o tratamento dos eventos dos elementos da tela como por exemplo o reagir a um clique de botão.
+````javascript
+    sap.ui.define([
+        "sap/ui/core/mvc/Controller",
+        ], function (Controller) {
+            "use strict";
+        
+            return Controller.extend("com.rroggia.openui5.demo.controller.Palestras", {
+                //O código javascript vai aqui
+            });
+        }
+    );
+````
+No código acima usamos o método `sap.ui.define()` para definirmos um modulo novo na nossa aplicação. Também dissemos que a classe `sap.ui.core.mvc.Controller` é uma dependência desse modulo. Isso significa que quando nosso modulo for inicializado ele vai carregar as dependências e passa-la para o parametro `Controller` definido na nossa função.
+
+Dentro da função chamamos o método `extend()` da `Controller` para criarmos uma subclasse (Herança) com o nome `com.rroggia.openui5.demo.controller.Palestras`. No comentário `//O código javascript vai aqui` podemos adicionar nosso código javascript com a sintaxe `atributo: valor`.
+
+Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a view é inicializada.
+````javascript
+    sap.ui.define([
+        "sap/ui/core/mvc/Controller",
+        ], function (Controller) {
+            "use strict";
+        
+            return Controller.extend("com.rroggia.openui5.demo.controller.Palestras", {
+                onInit: function() {
+                    var oModel = new JSONModel();
+                    oModel.loadData("../model/palestras.json", "", false);
+                    this.getView().setModel(oModel, "agenda");
+                }
+            });
+        }
+    );
+````
