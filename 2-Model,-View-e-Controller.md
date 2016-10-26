@@ -94,5 +94,7 @@ Nossa aplicação vai receber um arquivo `JSON` como resposta do serviço do eve
     }
 }
 ````
+Agora precisamos criar um comportamento na nossa view para carregar esse arquivo e mostrar os textos na tela dinamicamente, para isso vamos criar um **controller**.
 
-#TODO CONTROLLER
+### Comportamentos da view de Palestras
+Para adicionar comportamento para nossa view precisamos criar um arquivo `Palestras.controller.js` e atribui-lo a ela. Assim como para a view, é uma convenção do OpenUI5 começar o nome do arquivo com letra maiúscula e que contenha o `.controller` em seu nome. O **controller** vai ser o responsável por fazer o tratamento dos eventos dos elementos da tela como por exemplo o reagir a um clique de botão.
