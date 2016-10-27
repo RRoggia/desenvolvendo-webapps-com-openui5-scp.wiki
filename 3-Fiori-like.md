@@ -153,7 +153,7 @@ Primeiro vamos criar uma hierarquia na nossa **view** usando o elemento `sap.m.A
     </App>
 </mvc:View>
 ````
-Vamos adicionar nossos textos em uma tabela, vamos usar o elemento `sap.m.Table`.
+Para melhorar a apresentação do conteúdo vamos adicionar nossos textos em uma tabela.O elemento `sap.m.Table` tem a **aggregation** `columns` que define a estrutura da tabela (colunas) e a **aggregation** `items` que podemos vincular nosso conteúdo.
 ````xml
 <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
     <App>
