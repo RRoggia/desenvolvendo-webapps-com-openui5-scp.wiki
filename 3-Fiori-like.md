@@ -122,4 +122,6 @@ Para separar as configurações necessárias da nossa aplicação do código vam
 * **sap.ui5** Configuraçãos que serão processadas pelo OpenUI5 quando inicializar o app.
     * **rootView:** Define a view que o componente vai instanciar ao inciar.
     * **dependencies:** Declaração das bibliotecas usadas no app.
-    * **models:** Instancia automaticamente os **modelos** declarados aqui. Normalmente o modelo de internacionalização é declarado aqui.
+    * **models:** Instancia automaticamente os **modelos** declarados aqui. Normalmente o **modelo** de internacionalização é declarado aqui.
+
+Agora se inicializarmos a aplicação nossa **view** é instanciada dentro do `Shell`.
