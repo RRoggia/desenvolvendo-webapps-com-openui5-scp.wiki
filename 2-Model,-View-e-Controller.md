@@ -186,11 +186,11 @@ Como dito anteriormente para fazer a conexão (**bind**) da **view** e do **mode
         <Text text="Track técnica (A)"/>
         <Text text="{agenda>/trackA/assunto}"/>
         <Text text="Palestrante"/>
-        <Text text=text="{agenda>/trackA/palestrante}"/>
+        <Text text="{agenda>/trackA/palestrante}"/>
         <Text text="Track técnica (B)"/>
         <Text text="{agenda>/trackB/assunto}"/>
         <Text text="Palestrante"/>
-        <Text text=text="{agenda>/trackB/palestrante}"/>
+        <Text text="{agenda>/trackB/palestrante}"/>
     </mvc:View>
 ````
 
