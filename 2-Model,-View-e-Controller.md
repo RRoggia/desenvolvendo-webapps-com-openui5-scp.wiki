@@ -159,6 +159,9 @@ Antes de acessar os dados na **view**, podemos melhorar nosso código pegando o 
 ````
 Pronto, muito melhor!
 
+Já podemos ver que o arquivo está sendo carregado na aba **network** das **ferramentas do desenvolvedor**.
+![Foto do das ferramentas do desenvolvedor do chrome mostrando o json carregado](https://raw.githubusercontent.com/wiki/RRoggia/sapInsideTrackNH2016/images/cap2_load_palestras.png)
+
 Agora só precisamos atribuir o **controller** a **view** e acessar os atributos do modelo. Para atribuir o **controller** a **view** só precisamos definir o atributo `controllerName` na nossa **view**.
 ````xml
     <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
