@@ -178,7 +178,7 @@ Agora só precisamos atribuir o **controller** a **view** e acessar os atributos
 ````
 Como dito anteriormente para fazer a conexão (**bind**) da **view** e do **model** precisamos usar o prefixo `{agenda>/nomeDoAtributo}`
 ````xml
-    <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+    <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
         <Text text="Inicio"/>
         <Text text="{agenda>/inicio}"/>
         <Text text="Fim"/>
