@@ -153,4 +153,49 @@ Primeiro vamos criar uma hierarquia na nossa **view** usando o elemento `sap.m.A
     </App>
 </mvc:View>
 ````
- 
+Vamos adicionar nossos textos em uma tabela, vamos usar o elemento `sap.m.Table`.
+````xml
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
+    <App>
+        <pages>
+            <Page title="Sap Inside Track Novo Hamburgo 2016">
+
+                <Table>
+                   <columns>
+                       <Column>
+                           <Text text="Inicio"/>
+                       </Column>
+                       <Column>
+                           <Text text="Fim"/>
+                       </Column>
+                       <Column>
+                           <Text text="Track funcional (A)"/>
+                       </Column>
+                       <Column>
+                           <Text text="Palestrante"/>
+                       </Column>
+                       <Column>
+                           <Text text="Track funcional (B)"/>
+                       </Column>
+                       <Column>
+                           <Text text="Palestrante"/>
+                       </Column>
+                   </columns>
+                   <items>
+                       <ColumnListItem>
+                           <cells>
+                               <Text text="{agenda>/inicio}"/>
+                               <Text text="{agenda>/fim}"/>
+                               <Text text="{agenda>/trackA/assunto}"/>
+                               <Text text="{agenda>/trackA/palestrante}"/>
+                               <Text text="{agenda>/trackB/assunto}"/>
+                               <Text text="{agenda>/trackB/palestrante}"/>
+                           </cells>
+                       </ColumnListItem>
+                   </items>
+               </Table>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
+```` 
