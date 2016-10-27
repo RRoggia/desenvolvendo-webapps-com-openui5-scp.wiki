@@ -275,3 +275,49 @@ onInit: function() {
 			},
 ...
 ````
+Agora que alteramos o nome do **model** precisamos atualizar o **bind** da **view**. Porém, ao invés de acessar somente um  objeto queremos acessar um array deles. Então podemos fazer um **bind** em uma **aggregation** que ela vai iterar o array e podemos acessar todos os objetos.
+````xml
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
+    <App>
+        <pages>
+            <Page title="Sap Inside Track Novo Hamburgo 2016">
+
+                <Table items="{evento>/agenda/}">
+                   <columns>
+                       <Column>
+                           <Text text="Inicio"/>
+                       </Column>
+                       <Column>
+                           <Text text="Fim"/>
+                       </Column>
+                       <Column>
+                           <Text text="Track funcional (A)"/>
+                       </Column>
+                       <Column>
+                           <Text text="Palestrante"/>
+                       </Column>
+                       <Column>
+                           <Text text="Track funcional (B)"/>
+                       </Column>
+                       <Column>
+                           <Text text="Palestrante"/>
+                       </Column>
+                   </columns>
+                   <items>
+                       <ColumnListItem>
+                           <cells>
+                              <Text text="{evento>inicio}"/>
+                              <Text text="{evento>fim}"/>
+                              <Text text="{evento>trackA/assunto}"/>
+                              <Text text="{evento>trackA/palestrante}"/>
+                              <Text text="{evento>trackB/assunto}"/>
+                              <Text text="{evento>trackB/palestrante}"/>
+                             </cells>
+                       </ColumnListItem>
+                   </items>
+               </Table>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
+````
