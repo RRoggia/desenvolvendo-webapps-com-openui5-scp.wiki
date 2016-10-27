@@ -1,4 +1,4 @@
-**Nossos objetivo é separar logicamente nossos arquivos de dados, lógica de negócio e componentes de tela.**
+**Nosso objetivo é separar logicamente nossos arquivos de dados, lógica de negócio e componentes de tela.**
 
 ### Visualização das palestras
 Agora que já inicializamos nossa aplicação web, podemos começar a montar a agenda de um evento. 
