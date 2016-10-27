@@ -37,7 +37,7 @@ No código acima, definimos um modulo que tem como dependência a classe `sap.ui
 
 O atributo `metadata` indica que as configurações iniciais do app, serão obtidas do arquivo `manifest.json` que criaremos depois. O método `init()` inicializa nossa aplicação com os parâmetros do método `apply()`.
 
-Agora que nossa aplicação vai ser inicializada por um componente, precisamos dizer para o elemento `sap.m.Shell` do `index.html` que ele precisa se preparar para receber o componente, para tal usaremos o `sap.ui.core.ComponentContainer` que vai 'enpacotar' nosso componente. O atributo `name` vai dizer referenciar o pacote do `Component.js`.
+Agora que nossa aplicação vai ser inicializada por um componente, precisamos dizer para o elemento `sap.m.Shell` do `index.html` que ele precisa se preparar para receber o componente, para tal usaremos o `sap.ui.core.ComponentContainer` que vai 'enpacotar' nosso componente. O atributo `name` vai referenciar qual é o pacote do `Component.js`.
 ```` html
     <script>
         sap.ui.getCore().attachInit(function () {
