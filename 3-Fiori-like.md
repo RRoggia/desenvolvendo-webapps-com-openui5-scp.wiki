@@ -41,11 +41,11 @@ Agora que nossa aplicação vai ser inicializada por um componente, precisamos d
 ```` html
     <script>
         sap.ui.getCore().attachInit(function () {
-            new sap.m.Shell(
+            new sap.m.Shell({
                 app: sap.ui.core.ComponentContainer({
                     name:"com.rroggia.openui5.demo"
                 })
-            ).placeAt("content");            
+            }).placeAt("content");            
         });
     </script>
 ````
