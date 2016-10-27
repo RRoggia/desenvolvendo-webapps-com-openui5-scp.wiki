@@ -53,8 +53,7 @@ Então, dentro da pasta raiz do nosso projeto, vamos criar uma nova pasta chamad
         <Text text="19h15"/>
         <Text text="Fim"/>
         <Text text="19h45"/>
-        <Text text="Track técnica (B)"/>
-        <Text text="Assunto"/>
+        <Text text="Track técnica (A)"/>
         <Text text="Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform"/>
         <Text text="Palestrante"/>
         <Text text="Renan Roggia"/>
@@ -133,8 +132,59 @@ Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a view 
 ````
 Quando a **view** for inicializada, criaremos um modelo do tipo `JSON` e vamos usar seu método `loadData()` para carregar os dados. Passando o terceiro parâmetro como `false` dizemos para a model carregar os dados sincronamente. Além disso temos de passar o caminho para os nossos dados relativo a o nosso **controller**.
 
-Por ultimo, pegamos a **view** atrelada ao nosso **controller** com o método `getView()` e atribuímos a **view** o modelo que criamos com o nome **agenda**. Isso significa que agora podemos acessar os atributos do nosso modelo na **view** com o o prefixo **{agenda>}**.
+Por ultimo, pegamos a **view** atrelada ao nosso **controller** com o método `getView()` e atribuímos a **view** o modelo que criamos com o nome **agenda**. Isso significa que agora podemos acessar os atributos do nosso modelo na **view** com o o prefixo `{agenda>/nomeDoAtributo}`.
 
 Antes de acessar os dados na **view**, podemos melhorar nosso código pegando o caminho relativamente. Portanto, vamos adicionar ao **controller** o método `pegaCaminhoArquivoPalestras()` que vai nos fornecer o caminho para o arquivo. Nele vamos passar o **domínio** para o método `jQuery.sap.getModulePath()` que vai retornar o caminho da raiz do projeto.
+````javascript
+    sap.ui.define([
+        "sap/ui/core/mvc/Controller",
+        ], function (Controller) {
+            "use strict";
+        
+            return Controller.extend("com.rroggia.openui5.demo.controller.Palestras", {
 
+                onInit: function() {
+                    var oModel = new JSONModel();
+                    oModel.loadData(this.pegaCaminhoArquivoPalestras(), "", false);
+                    this.getView().setModel(oModel, "agenda");
+                },
+ 
+                 pegaCaminhoArquivoPalestras: function(){
+                     var caminhoRaiz = jQuery.sap.getModulePath("com.rroggia.openui5.demo");
+                     return caminhoRaiz + "/model/palestras.json";
+                 }
+            });
+        }
+    );
+````
+Pronto, muito melhor!
 
+Agora só precisamos atribuir o **controller** a **view** e acessar os atributos do modelo. Para atribuir o **controller** a **view** só precisamos definir o atributo `controllerName` na nossa **view**.
+````xml
+    <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
+        <Text text="Inicio"/>
+        <Text text="19h15"/>
+        <Text text="Fim"/>
+        <Text text="19h45"/>
+        <Text text="Track técnica (B)"/>
+        <Text text="Assunto"/>
+        <Text text="Desenvolvendo web apps com Openui5 e implantação em HANA Cloud Platform"/>
+        <Text text="Palestrante"/>
+        <Text text="Renan Roggia"/>
+    </mvc:View>
+````
+Como dito anteriormente para fazer a conexão (**bind**) da **view** e do **model** precisamos usar o prefixo `{agenda>/nomeDoAtributo}`
+````xml
+    <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+        <Text text="Inicio"/>
+        <Text text="{agenda>/inicio}"/>
+        <Text text="Fim"/>
+        <Text text="{agenda>/fim}"/>
+        <Text text="Track técnica (A)"/>
+        <Text text="{agenda>/trackA/assunto}"/>
+        <Text text="Palestrante"/>
+        <Text text=text="{agenda>/trackA/palestrante}"/>
+    </mvc:View>
+````
+
+Agora se quisermos alterar os dados da nossa aplicação, poderíamos alterar somente o arquivo `Palestras.json` e isso refletiria na nossa aplicação. Num caso ainda melhor esses dados viriam de um serviço web e não precisaríamos mante-los na nossa aplicação 
