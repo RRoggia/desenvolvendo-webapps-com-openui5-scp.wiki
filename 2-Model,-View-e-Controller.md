@@ -117,7 +117,8 @@ Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a view 
 ````javascript
     sap.ui.define([
         "sap/ui/core/mvc/Controller",
-        ], function (Controller) {
+        "sap/ui/model/json/JSONModel"
+        ], function (Controller, JSONModel) {
             "use strict";
         
             return Controller.extend("com.rroggia.openui5.demo.controller.Palestras", {
@@ -138,7 +139,8 @@ Antes de acessar os dados na **view**, podemos melhorar nosso código pegando o 
 ````javascript
     sap.ui.define([
         "sap/ui/core/mvc/Controller",
-        ], function (Controller) {
+        "sap/ui/model/json/JSONModel"
+        ], function (Controller, JSONModel) {
             "use strict";
         
             return Controller.extend("com.rroggia.openui5.demo.controller.Palestras", {
