@@ -44,7 +44,7 @@ Nesse caso já podemos começar a criar os textos no nosso `index.html`.
         text: "Renan Roggia"
     }).placeAt("content");
 ````
-Agora a `index.html` ficou cheia de código, e imagina se quiséssemos adicionar mais elementos, nosso arquivo iria ficar uma confusão. Seria ótimo se pudêssemos separar esses elementos que vamos mostrar na tela em um outro arquivo. No OpenUI5, assim como em outros frameworks de desenvolvimento web temos o conceito de **view**. As views vão guardar o código do que iremos mostrar na tela, assim sempre que quisermos alterar algo que diga respeito aos elementos da tela vamos as views. Normalmente uma view representa uma página da aplicação web.
+Agora a `index.html` ficou cheia de código, e imagina se quiséssemos adicionar mais elementos, nosso arquivo iria ficar uma confusão. Seria ótimo se pudêssemos separar esses elementos que vamos mostrar na tela em um outro arquivo. No OpenUI5, assim como em outros frameworks de desenvolvimento web temos o conceito de **view**. As views vão guardar o código do que iremos mostrar na tela, assim sempre que quisermos alterar algo que diga respeito aos elementos da tela vamos as views. Normalmente uma **view** representa uma página da aplicação web.
 
 Então, dentro da pasta raiz do nosso projeto, vamos criar uma nova pasta chamada **view** e nela vamos criar um novo arquivo chamado `Palestras.view.xml`. São convenções que no OpenUI5 as views comecem com letra maiúscula e que contenham `.view` em seus nomes. Podemos criar views nas extensões `.xml`, `.hmtl`,`.json` ou mesmo em `javascript`.
 ````xml
@@ -62,7 +62,7 @@ Então, dentro da pasta raiz do nosso projeto, vamos criar uma nova pasta chamad
 ````
 Declaramos o pacote `sap.m` como o padrão do nosso arquivo xml, ou seja podemos usar qualquer `Classe` desse pacote sem nenhum prefixo na tag, por isso a tag `<Text/>` não precisa de prefixo. Já para os elementos do pacote `sap.ui.core.mvc` devemos usar o prefixo `mvc`, como por exemplo `<mvc:View></mvc:view>`.
 
-Agora que modularizamos nosso código em um arquivo especifico de visão. Também precisamos fazer com que o `index.html` considere ele ao invés dos textos. Para isso vamos usar o método `xmlview()` da classe `sap.ui` para instanciar nossa view, passando no atributo `viewName` o caminho para a view `Palestrante.view.xml`.
+Agora que modularizamos nosso código em um arquivo especifico de visão. Também precisamos fazer com que o `index.html` considere ele ao invés dos textos. Para isso vamos usar o método `xmlview()` da classe `sap.ui` para instanciar nossa **view**, passando no atributo `viewName` o caminho para a **view** `Palestrante.view.xml`.
 ````hmtl
     <script>
         sap.ui.getCore().attachInit(function () {
@@ -72,10 +72,10 @@ Agora que modularizamos nosso código em um arquivo especifico de visão. També
         });
     </script>
 ````
-Note que `com.rroggia.openui5.demo` é o **dominio** da nossa aplicação, que aponta para a raiz do projeto.
+Note que `com.rroggia.openui5.demo` é o **domínio** da nossa aplicação, que aponta para a raiz do projeto.
 
 ### Modelo de Palestra
-Agora que modularizamos o código, fica mais fácil de notar que ainda temos um problema. A informação da palestra está codificada (hardcoded) no nosso código da view, isso significa que se a organização do evento alterar as informações da palestra teremos que alterar nossa view, e isso não é bom. Gostariamos que, agora que já sabemos qual é a estrutura da palestra, os dados fossem dinâmicos e então não precisariamos mais nos preocuparmos com isso.
+Agora que modularizamos o código, fica mais fácil de notar que ainda temos um problema. A informação da palestra está codificada (hardcoded) no nosso código da **view**, isso significa que se a organização do evento alterar as informações da palestra teremos que alterar nossa **view**, e isso não é bom. Gostaríamos que, agora que já sabemos qual é a estrutura da palestra, os dados fossem dinâmicos e então não precisaríamos mais nos preocuparmos com isso.
 
 Normalmente, aplicações web recebem os dados de serviços web. Esses serviços podem usar diferentes tecnologias e protocolos. Com OpenUI5 podemos trabalhar com diferentes tipos de models sendo os mais populares `JSON`, `oData v2`, `oData v4` e `XML`.
 
@@ -94,10 +94,10 @@ Nossa aplicação vai receber um arquivo `JSON` como resposta do serviço do eve
     }
 }
 ````
-Agora precisamos criar um comportamento na nossa view para carregar esse arquivo e mostrar os textos na tela dinamicamente, para isso vamos criar um **controller**.
+Agora precisamos criar um comportamento na nossa **view** para carregar esse arquivo e mostrar os textos na tela dinamicamente, para isso vamos criar um **controller**.
 
 ### Comportamentos da view de Palestras
-Para adicionar comportamento para nossa view precisamos criar um arquivo `Palestras.controller.js` e atribui-lo a ela. Assim como para a view, é uma convenção do OpenUI5 começar o nome do arquivo com letra maiúscula e ele deve conter o `.controller` em seu nome. O **controller** vai ser o responsável por fazer o tratamento dos eventos dos elementos da tela como por exemplo o reagir a um clique de botão.
+Para adicionar comportamento para nossa **view** precisamos criar um arquivo `Palestras.controller.js` e atribui-lo a ela. Assim como para a **view**, é uma convenção do OpenUI5 começar o nome do arquivo com letra maiúscula e ele deve conter o `.controller` em seu nome. O **controller** vai ser o responsável por fazer o tratamento dos eventos dos elementos da tela como por exemplo o reagir a um clique de botão.
 ````javascript
     sap.ui.define([
         "sap/ui/core/mvc/Controller",
@@ -110,7 +110,7 @@ Para adicionar comportamento para nossa view precisamos criar um arquivo `Palest
         }
     );
 ````
-No código acima usamos o método `sap.ui.define()` para definirmos um modulo novo na nossa aplicação. Também dissemos que a classe `sap.ui.core.mvc.Controller` é uma dependência desse modulo. Isso significa que quando nosso modulo for inicializado ele vai carregar as dependências e passa-la para o parametro `Controller` definido na nossa função.
+No código acima usamos o método `sap.ui.define()` para definirmos um modulo novo na nossa aplicação. Também dissemos que a classe `sap.ui.core.mvc.Controller` é uma dependência desse modulo. Isso significa que quando nosso modulo for inicializado ele vai carregar as dependências e passa-la para o parâmetro `Controller` definido na nossa função.
 
 Dentro da função chamamos o método `extend()` da `Controller` para criarmos uma subclasse (Herança) com o nome `com.rroggia.openui5.demo.controller.Palestras`. No comentário `//O código javascript vai aqui` podemos adicionar nosso código javascript com a sintaxe `atributo: valor`.
 
@@ -131,3 +131,10 @@ Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a view 
         }
     );
 ````
+Quando a **view** for inicializada, criaremos um modelo do tipo `JSON` e vamos usar seu método `loadData()` para carregar os dados. Passando o terceiro parâmetro como `false` dizemos para a model carregar os dados sincronamente. Além disso temos de passar o caminho para os nossos dados relativo a o nosso **controller**.
+
+Por ultimo, pegamos a **view** atrelada ao nosso **controller** com o método `getView()` e atribuímos a **view** o modelo que criamos com o nome **agenda**. Isso significa que agora podemos acessar os atributos do nosso modelo na **view** com o o prefixo **{agenda>}**.
+
+Antes de acessar os dados na **view**, podemos melhorar nosso código pegando o caminho relativamente. Portanto, vamos adicionar ao **controller** o método `pegaCaminhoArquivoPalestras()` que vai nos fornecer o caminho para o arquivo. Nele vamos passar o **domínio** para o método `jQuery.sap.getModulePath()` que vai retornar o caminho da raiz do projeto.
+
+
