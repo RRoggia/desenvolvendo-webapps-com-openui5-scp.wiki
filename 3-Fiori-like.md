@@ -11,4 +11,20 @@ Para melhorar a experiência do nosso usuário, podemos deixa-lo parecido com um
 ````
 Nosso app agora parece bem melhor mas as informações da palestra sumiram, antes de arrumarmos isso, vamos adicionar o conceito do **Componente** ao nosso aplicativo.
 
-O papel do **componente** é transformar nossa aplicação independente do `index.html` assim poderemos rodar ela em diferentes ambientes como o Fiori Launchpad. O **componente** vai conter toda as configurações iniciais da nossa aplicação.
+O papel do **componente** é transformar nossa aplicação independente do `index.html` assim poderemos rodar ela em diferentes ambientes como o Fiori Launchpad. O **componente** vai conter toda as configurações iniciais da nossa aplicação. Vamos criar o arquivo `Component.js` no caminho raiz do nosso projeto.
+````javascript
+    sap.ui.define([
+         "sap/ui/core/UIComponent"
+         ], function(UIComponent) {
+            "use strict";
+ 
+            return UIComponent.extend("com.rroggia.openui5.demo.Component", {
+ 
+                init: function() {
+                    UIComponent.prototype.init.apply(this, arguments);
+                }
+
+            });
+        }
+    );
+````
