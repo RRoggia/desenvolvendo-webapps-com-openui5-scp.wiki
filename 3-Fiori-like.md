@@ -125,3 +125,9 @@ Para separar as configurações necessárias da nossa aplicação do código vam
     * **models:** Instancia automaticamente os **modelos** declarados aqui. Normalmente o **modelo** de internacionalização é declarado aqui.
 
 Agora se inicializarmos a aplicação nossa **view** é instanciada dentro do `Shell`.
+
+### Melhorando a experiência do usuário
+Primeiro vamos criar uma hierarquia na nossa **view** usando o elemento `sap.m.App`. Esse elemento tem a **aggregation** (recebe 0 ou n objetos) `pages` que é usado como container para as telas de aplicação mobile(`sap.m.Page`). A aggregation `pages` recebe o objeto `sap.m.Page` que é importante por dois motivos:
+* Adiciona atributos necessários para a visualização no mobile.
+* Navegação entre as `Pages`.
+ 
