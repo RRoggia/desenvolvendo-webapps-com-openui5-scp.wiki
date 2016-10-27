@@ -321,3 +321,5 @@ Agora que alteramos o nome do **model** precisamos atualizar o **bind** da **vie
     </App>
 </mvc:View>
 ````
+Como resultado final alcançaremos essa aplicação.
+![foto da aplicação final](https://raw.githubusercontent.com/wiki/RRoggia/sapInsideTrackNH2016/images/cap3_result.PNG)
