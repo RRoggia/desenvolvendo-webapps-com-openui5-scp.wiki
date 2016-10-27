@@ -265,7 +265,7 @@ Um evento não é composto somente de uma palestra então vamos aprimorar nosso 
 }
 ````
 
-Se estamos modelando um evento faz sentido mudarmos o nome do nosso **bind** na modelo de **agenda** para **evento**.
+Se estamos modelando um evento faz sentido mudarmos o nome do nosso **model** de **agenda** para **evento**.
 ````javascript
 ...
 onInit: function() {
