@@ -106,29 +106,20 @@ Para separar as configurações necessárias da nossa aplicação do código vam
             "cozy": true
         }
     }
+}
 ````
-* **sap.app** usado para especificar atributos específicos da aplicação
+* **sap.app** Usado para especificar atributos específicos da aplicação
     * **id:** O domínio da nossa aplicação, mesmo valor atribuido ao `ComponentContainer` no `index.html`.
     * **type:** O tipo de arquivo que estamos configurando.
     * **i18n:** Define o caminho para o arquivo de internacionalização.
     * **title:** Titulo da aplicação.
     * **description:** Descrição do que a aplicação faz.
     * **applicationVersion:** A versão da aplicação.
-
-sap.ui
-
-The sap.ui namespace contributes the following UI-specific attributes:
-technology: This value specifies the UI technology; in our case we use OpenUI5
-
-deviceTypes: Tells what devices are supported by the app: desktop, tablet, phone (all true by default)
-
-supportedThemes: An array containing a list of SAP themes supported by the app, for example sap_bluecrystal
-
-sap.ui5
-
-The sap.ui5 namespace adds OpenUI5-specific configuration parameters that are automatically processed by OpenUI5. The most important parameters are:
-rootView: If you specify this parameter, the component will automatically instantiate the view and use it as the root for this component
-
-dependencies: Here we declare the UI libraries used in the application
-
-models: In this section of the descriptor we can define models that will be automatically instantiated by OpenUI5 when the app starts. Here we can now define the local resource bundle. We define the name of the model "i18n" as key and specify the bundle file by namespace. As in the previous steps, the file with our translated texts is stored in the i18n folder and named i18n.properties. We simply prefix the path to the file with the namespace of our app. The manual instantiation in the app component's init method will be removed later in this step.
+* **sap.ui** Usado para especificar atributos específicos da interface do usuário
+    * **technology:** Define a tecnologia que está sendo usada.
+    * **deviceTypes:** Os dispositivos que a aplicação é suporta
+    * **supportedThemes:** Os temas que a aplicação suporta
+* **sap.ui5** Configuraçãos que serão processadas pelo OpenUI5 quando inicializar o app.
+    * **rootView:** Define a view que o componente vai instanciar ao inciar.
+    * **dependencies:** Declaração das bibliotecas usadas no app.
+    * **models:** Instancia automaticamente os **modelos** declarados aqui. Normalmente o modelo de internacionalização é declarado aqui.
