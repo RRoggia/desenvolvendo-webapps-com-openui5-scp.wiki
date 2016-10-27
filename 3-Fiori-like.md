@@ -129,5 +129,28 @@ Agora se inicializarmos a aplicação nossa **view** é instanciada dentro do `S
 ### Melhorando a experiência do usuário
 Primeiro vamos criar uma hierarquia na nossa **view** usando o elemento `sap.m.App`. Esse elemento tem a **aggregation** (recebe 0 ou n objetos) `pages` que é usado como container para as telas de aplicação mobile(`sap.m.Page`). A aggregation `pages` recebe o objeto `sap.m.Page` que é importante por dois motivos:
 * Adiciona atributos necessários para a visualização no mobile.
-* Navegação entre as `Pages`.
+* Habilita navegação entre as `Pages`.
+* A `sap.m.Page` também tem o atributo `title` que usamos para adicionar um Título.
+````xml
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
+    <App>
+        <pages>
+            <Page title="Sap Inside Track Novo Hamburgo 2016">
+                <Text text="Inicio"/>
+                <Text text="{agenda>/inicio}"/>
+                <Text text="Fim"/>
+                <Text text="{agenda>/fim}"/>
+                <Text text="Track técnica (A)"/>
+                <Text text="{agenda>/trackA/assunto}"/>
+                <Text text="Palestrante"/>
+                <Text text="{agenda>/trackA/palestrante}"/>
+                <Text text="Track técnica (B)"/>
+                <Text text="{agenda>/trackB/assunto}"/>
+                <Text text="Palestrante"/>
+                <Text text="{agenda>/trackB/palestrante}"/>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
+````
  
