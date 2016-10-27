@@ -264,3 +264,14 @@ Um evento não é composto somente de uma palestra então vamos aprimorar nosso 
 	]
 }
 ````
+
+Se estamos modelando um evento faz sentido mudarmos o nome do nosso **bind** na modelo de **agenda** para **evento**.
+````javascript
+...
+onInit: function() {
+				var oModel = new JSONModel();
+				oModel.loadData(this.pegaCaminhoArquivoPalestras(), "", false);
+				this.getView().setModel(oModel, "evento");
+			},
+...
+````
