@@ -194,4 +194,5 @@ Como dito anteriormente para fazer a conexão (**bind**) da **view** e do **mode
     </mvc:View>
 ````
 
-Agora se quisermos alterar os dados da nossa aplicação, poderíamos alterar somente o arquivo `Palestras.json` e isso refletiria na nossa aplicação. Num caso ainda melhor esses dados viriam de um serviço web e não precisaríamos mante-los na nossa aplicação 
+Agora se quisermos alterar os dados da nossa aplicação, poderíamos alterar somente o arquivo `Palestras.json` e isso refletiria na nossa aplicação. Num caso ainda melhor esses dados viriam de um serviço web e não precisaríamos mante-los na nossa aplicação. Nossa aplicação deve estar parecida com a foto abaixo.
+![resultado do segundo capitulo](https://raw.githubusercontent.com/wiki/RRoggia/sapInsideTrackNH2016/images/cap2_result.PNG)
