@@ -19,7 +19,11 @@ O papel do **componente** é transformar nossa aplicação independente do `inde
             "use strict";
  
             return UIComponent.extend("com.rroggia.openui5.demo.Component", {
- 
+         
+                metadata:{
+                    manifest: "json"
+                 },
+                
                 init: function() {
                     UIComponent.prototype.init.apply(this, arguments);
                 }
@@ -28,3 +32,7 @@ O papel do **componente** é transformar nossa aplicação independente do `inde
         }
     );
 ````
+
+No código acima, definimos um modulo que tem como dependência a classe `sap.ui.core.UIComponent` parecido com o **controller** estendemos a classe usando o método `extend()`.
+
+O atributo `metadata` indica que as configurações iniciais do app, serão obtidas do arquivo `manifest.json` que criaremos depois. O método `init()` inicializa nossa aplicação com os parâmetros do método `apply()`.
