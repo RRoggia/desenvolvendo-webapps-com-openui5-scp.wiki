@@ -109,7 +109,7 @@ Para separar as configurações necessárias da nossa aplicação do código vam
 }
 ````
 * **sap.app** Usado para especificar atributos específicos da aplicação
-    * **id:** O domínio da nossa aplicação, mesmo valor atribuido ao `ComponentContainer` no `index.html`.
+    * **id:** O **domínio** da nossa aplicação, mesmo valor atribuido ao `ComponentContainer` no `index.html`.
     * **type:** O tipo de arquivo que estamos configurando.
     * **i18n:** Define o caminho para o arquivo de internacionalização.
     * **title:** Titulo da aplicação.
@@ -119,8 +119,8 @@ Para separar as configurações necessárias da nossa aplicação do código vam
     * **technology:** Define a tecnologia que está sendo usada.
     * **deviceTypes:** Os dispositivos que a aplicação é suporta
     * **supportedThemes:** Os temas que a aplicação suporta
-* **sap.ui5** Configuraçãos que serão processadas pelo OpenUI5 quando inicializar o app.
-    * **rootView:** Define a view que o componente vai instanciar ao inciar.
+* **sap.ui5** Configurações que serão processadas pelo OpenUI5 quando inicializar o app.
+    * **rootView:** Define a **view** que o componente vai instanciar ao inciar.
     * **dependencies:** Declaração das bibliotecas usadas no app.
     * **models:** Instancia automaticamente os **modelos** declarados aqui. Normalmente o **modelo** de internacionalização é declarado aqui.
 
