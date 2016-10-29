@@ -117,7 +117,7 @@ No código acima usamos o método `sap.ui.define()` para definirmos um modulo no
 
 Dentro da função chamamos o método `extend()` da `Controller` para criarmos uma subclasse (Herança) com o nome `com.rroggia.openui5.demo.controller.Palestras`. No comentário `//O código javascript vai aqui` podemos adicionar nosso código javascript com a sintaxe `atributo: valor`.
 
-Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a view é inicializada.
+Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a **view** é inicializada.
 ````javascript
     sap.ui.define([
         "sap/ui/core/mvc/Controller",
