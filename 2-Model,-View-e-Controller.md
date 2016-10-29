@@ -48,7 +48,7 @@ Nesse caso já podemos começar a criar os textos no nosso `index.html`.
         text: "Renan Roggia"
     }).placeAt("content");
 ````
-Agora a `index.html` ficou cheia de código, e imagina se quiséssemos adicionar mais elementos, nosso arquivo iria ficar uma confusão. Seria ótimo se pudêssemos separar esses elementos que vamos mostrar na tela em um outro arquivo. No OpenUI5, assim como em outros frameworks de desenvolvimento web temos o conceito de **view**. As views vão guardar o código do que iremos mostrar na tela, assim sempre que quisermos alterar algo que diga respeito aos elementos da tela vamos as views. Normalmente uma **view** representa uma página da aplicação web.
+Agora a `index.html` ficou cheia de código, e imagina se quiséssemos adicionar mais elementos, nosso arquivo iria ficar uma confusão. Seria ótimo se pudêssemos separar esses elementos que vamos mostrar na tela em um outro arquivo. No OpenUI5, assim como em outros frameworks de desenvolvimento web temos o conceito de **view**. As **views** vão guardar o código do que iremos mostrar na tela, assim sempre que quisermos alterar algo que diga respeito aos elementos da tela vamos as **views**. Normalmente uma **view** representa uma página da aplicação web.
 
 Então, dentro da pasta raiz do nosso projeto, vamos criar uma nova pasta chamada **view** e nela vamos criar um novo arquivo chamado `Palestras.view.xml`. São convenções que no OpenUI5 as views comecem com letra maiúscula e que contenham `.view` em seus nomes. Podemos criar views nas extensões `.xml`, `.hmtl`,`.json` ou mesmo em `javascript`.
 ````xml
