@@ -135,9 +135,9 @@ Agora podemos sobrescrever o evento `onInit()` que é chamado sempre que a **vie
         }
     );
 ````
-Quando a **view** for inicializada, criaremos um modelo do tipo `JSON` e vamos usar seu método `loadData()` para carregar os dados. Passando o terceiro parâmetro como `false` dizemos para a model carregar os dados sincronamente. Além disso temos de passar o caminho para os nossos dados relativo a o nosso **controller**.
+Quando a **view** for inicializada, criaremos um **modelo** (`JSONModel`) do tipo `JSON` e vamos usar seu método `loadData()` para carregar os dados. Passando o terceiro parâmetro como `false` dizemos para o **modelo** carregar os dados sincronamente. Além disso temos de passar o caminho para os nossos dados relativo a o nosso **controller**.
 
-Por ultimo, pegamos a **view** atrelada ao nosso **controller** com o método `getView()` e atribuímos a **view** o modelo que criamos com o nome **agenda**. Isso significa que agora podemos acessar os atributos do nosso modelo na **view** com o o prefixo `{agenda>/nomeDoAtributo}`.
+Por ultimo, pegamos a **view** atrelada ao nosso **controller** com o método `getView()` e atribuímos a ela o **modelo** que criamos com o nome **agenda**. Isso significa que agora podemos acessar os atributos do nosso **modelo** na **view** com o o prefixo `{agenda>/nomeDoAtributo}`.
 
 Antes de acessar os dados na **view**, podemos melhorar nosso código pegando o caminho relativamente. Portanto, vamos adicionar ao **controller** o método `pegaCaminhoArquivoPalestras()` que vai nos fornecer o caminho para o arquivo. Nele vamos passar o **domínio** para o método `jQuery.sap.getModulePath()` que vai retornar o caminho da raiz do projeto.
 ````javascript
@@ -165,10 +165,10 @@ Antes de acessar os dados na **view**, podemos melhorar nosso código pegando o 
 ````
 Pronto, muito melhor!
 
-Já podemos ver que o arquivo está sendo carregado na aba **network** das **ferramentas do desenvolvedor**.
+Já podemos ver que o arquivo está sendo carregado na aba **network** da **ferramentas do desenvolvedor**.
 ![Foto do das ferramentas do desenvolvedor do chrome mostrando o json carregado](https://raw.githubusercontent.com/wiki/RRoggia/sapInsideTrackNH2016/images/cap2_load_palestras.png)
 
-Agora só precisamos atribuir o **controller** a **view** e acessar os atributos do modelo. Para atribuir o **controller** a **view** só precisamos definir o atributo `controllerName` na nossa **view**.
+Agora só precisamos atribuir o **controller** a **view** e acessar os atributos do **modelo**. Para atribuir o **controller** a **view** só precisamos definir o atributo `controllerName` na nossa **view**.
 ````xml
     <mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="com.rroggia.openui5.demo.controller.Palestras">
         <Text text="Inicio"/>
