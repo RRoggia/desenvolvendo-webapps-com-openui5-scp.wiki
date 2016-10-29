@@ -22,11 +22,11 @@ O `index.html` tem duas tags `<script>` que nos interessam. Na primeira tag esta
 ...
 ````
 ### Olá Mundo
-Na segunda tag `<script>` usamos o método `getCore()` da classe `sap.ui` para receber instância `Core` da biblioteca e usamos ela para adicionar nossa função como ouvinte usando o metodo `attachInit()`,uma vez que a biblioteca for inicializada, nossa função será chamada.
+Na segunda tag `<script>` usamos o método `getCore()` da classe `sap.ui` para receber a instância `Core` da biblioteca e usamos ela para adicionar nossa função como ouvinte usando o metodo `attachInit()`, uma vez que a biblioteca for inicializada, nossa função será chamada.
 
-Nossa função cria um objeto `Text` do pacote `sap.m` que declaramos na inicialização. A classe `sap.m.Text` tem uma atributo chamado `text` que recebe uma string nesse caso **Olá Mundo**.
+Nossa função cria um objeto `Text` do pacote `sap.m` que declaramos na inicialização. A classe `sap.m.Text` tem uma atributo chamado `text` que recebe uma string, nesse caso **Olá Mundo**.
 
-A classe `sap.m.Text` também estende(herda) a classe `sap.ui.core.Control` o que garante a ela o método `placeAt()` que recebe uma referencia para outro objeto ou um ID do DOM. Passamos o **content** que declaramos como `id` da tag `<body>`. Em outras palavras, estamos adicionando o texto **Olá Mundo** ao corpo do HTML.
+A classe `sap.m.Text` também estende(herda) a classe `sap.ui.core.Control` o que garante a ela o método `placeAt()` que recebe uma referencia para outro objeto ou um ID do DOM. Passamos o valor **content** porque o declaramos como `id` da tag `<body>`. Em outras palavras, estamos adicionando o texto **Olá Mundo** ao corpo do HTML.
 ````html
 ...
 	<script>
