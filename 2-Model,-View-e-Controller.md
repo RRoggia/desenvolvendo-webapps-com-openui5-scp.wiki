@@ -3,7 +3,11 @@
 ### Visualização das palestras
 Agora que já inicializamos nossa aplicação web, podemos começar a montar a agenda de um evento. 
 
-Nossa agenda vai conter os campos Inicio e Fim que mostrarão as horas e as informações das palestras da track A e track B. Ambas vão conter o nome da palestra e o nome do palestrante.
+Nossa agenda vai conter as seguintes informações das palestra:
+* **inicio**: Horário que a palestra vai começar
+* **fim**: Horário de termino da palestra
+* **track A**: Contem as informações(**Assunto** e **Palestrante**) da track A.
+* **track B**: Contem as informações(**Assunto** e **Palestrante**) da track B.
 
 Nesse caso já podemos começar a criar os textos no nosso `index.html`.
 
